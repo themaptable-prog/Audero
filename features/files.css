@@ -1,0 +1,145 @@
+.af-export,
+.af-history {
+  display: grid;
+  gap: 17px;
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
+}
+.af-export .af-formats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.af-export .af-formats button {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  justify-content: center;
+  gap: 6px;
+  min-width: 0;
+  border-radius: 11px;
+  padding: 14px 12px;
+  white-space: normal;
+  text-align: left;
+  height: auto;
+  background: var(--raised);
+  border: 1px solid var(--line);
+}
+.af-export .af-formats button[aria-pressed='true'] {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 9%, var(--panel));
+}
+.af-export .af-formats strong {
+  font-size: 1rem;
+  letter-spacing: 0.02em;
+}
+.af-export small,
+.af-history small {
+  font-size: 0.81rem;
+  color: var(--muted);
+  font-weight: 450;
+}
+.af-export .af-label {
+  display: grid;
+  gap: 7px;
+  grid-template-columns: minmax(0, 1fr);
+  font-size: 0.9rem;
+  line-height: 1.35;
+}
+.af-export :is(select, input:not([type='checkbox'])) {
+  width: 100%;
+  min-width: 0;
+  height: 42px;
+}
+.af-export .af-options,
+.af-export .af-bottom {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+}
+.af-export .af-option {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.9rem;
+}
+.af-export .af-option input {
+  margin: 0;
+  width: 17px;
+  height: 17px;
+  accent-color: var(--accent);
+}
+.af-export .af-file-name {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.af-export .af-file-name span {
+  color: var(--muted);
+}
+.af-export .af-bottom {
+  justify-content: space-between;
+}
+.af-export .af-preview {
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+.af-export .af-bottom button {
+  min-width: 132px;
+  min-height: 42px;
+}
+.af-export progress {
+  width: 100%;
+  height: 8px;
+  accent-color: var(--accent);
+}
+.af-export .af-caption,
+.af-history .muted {
+  font-size: 0.89rem;
+  line-height: 1.5;
+}
+.af-export .af-caption a {
+  color: var(--accent);
+}
+.af-export .af-error {
+  color: var(--danger);
+  line-height: 1.4;
+}
+.af-history .af-revision {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+.af-history .af-summary {
+  display: grid;
+  gap: 4px;
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.af-history .af-summary strong {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.af-history .af-revision .ghost:hover {
+  color: var(--danger);
+}
+@media (max-width: 480px) {
+  .af-export .af-formats button {
+    padding: 13px 6px;
+    align-items: center;
+    text-align: center;
+  }
+  .af-export small {
+    font-size: 0.76rem;
+  }
+  .af-export .af-bottom button {
+    width: 100%;
+  }
+}

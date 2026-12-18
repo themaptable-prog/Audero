@@ -1,0 +1,379 @@
+/* Sound designer. Container queries let this panel move between modal and dock. */
+.sb-editor {
+  --sb-colour: #75edc8;
+  --sb-faint: color-mix(in srgb, var(--sb-colour) 13%, var(--panel));
+  display: grid;
+  min-width: 0;
+  gap: 16px;
+  container: sb / inline-size;
+  font-size: 14px;
+  color: var(--text);
+}
+.sb-editor button,
+.sb-editor select,
+.sb-editor input {
+  min-width: 0;
+  font: inherit;
+}
+.sb-editor button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 7px;
+  font-weight: 550;
+  white-space: nowrap;
+}
+.sb-editor :is(.sb-top, .sb-player, .sb-mode, .sb-oct, .sb-tabs, .sb-save, .sb-screentop) {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.sb-editor :is(.sb-select, .sb-save label, .sb-fields label) {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+.sb-editor .sb-top {
+  align-items: end;
+}
+.sb-editor .sb-select {
+  width: 40%;
+  max-width: 300px;
+}
+.sb-editor :is(.sb-select, .sb-save label) > span {
+  font-size: 13px;
+  color: var(--muted);
+}
+.sb-editor :is(.sb-top > button, .sb-save > button, .sb-top select, .sb-save input) {
+  height: 38px;
+}
+.sb-editor .sb-mode {
+  margin-left: auto;
+  background: var(--bg);
+  border-radius: 10px;
+  padding: 3px;
+  gap: 3px;
+}
+.sb-editor .sb-mode button,
+.sb-editor .sb-tabs button {
+  min-height: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: 7px;
+  padding: 0 15px;
+  background: transparent;
+  color: var(--muted);
+}
+.sb-editor :is(.sb-mode, .sb-tabs) button:is(:hover, [aria-pressed='true']) {
+  background: var(--raised);
+  color: var(--text);
+}
+.sb-editor .sb-mode button[aria-pressed='true'] {
+  box-shadow: 0 1px 5px #0003;
+}
+.sb-editor .sb-monitors {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  gap: 12px;
+}
+.sb-editor .sb-screen {
+  min-width: 0;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: linear-gradient(137deg, color-mix(in srgb, var(--sb-colour) 5%, var(--bg)), var(--bg));
+  overflow: hidden;
+}
+.sb-editor .sb-screentop {
+  justify-content: space-between;
+  height: 36px;
+  padding: 5px 9px 0 14px;
+  color: var(--muted);
+  font-size: 13px;
+}
+.sb-editor .sb-screentop span {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.sb-editor .sb-screentop button {
+  min-height: 28px;
+  height: 28px;
+  font-size: 13px;
+  padding: 3px 7px;
+  color: var(--sb-colour);
+}
+.sb-editor canvas {
+  display: block;
+  width: calc(100% - 28px);
+  height: 78px;
+  margin: 0 auto 12px;
+}
+.sb-editor canvas.sb-handle {
+  cursor: grab;
+  touch-action: none;
+}
+.sb-editor canvas.sb-handle:active {
+  cursor: grabbing;
+}
+.sb-editor canvas.sb-draw {
+  cursor: crosshair;
+  touch-action: none;
+  background: color-mix(in srgb, var(--sb-colour) 8%, transparent);
+  border-radius: 4px;
+}
+.sb-editor .sb-tabs {
+  gap: 2px;
+  padding: 0 0 8px;
+  margin-bottom: -4px;
+  border-bottom: 1px solid var(--line);
+}
+.sb-editor .sb-tabs button[aria-pressed='true'] {
+  color: var(--sb-colour);
+  background: var(--sb-faint);
+}
+.sb-editor .sb-fields {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 15px 23px;
+}
+.sb-editor .sb-fields label > span {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2px;
+  flex-wrap: wrap;
+}
+.sb-editor output {
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  font-size: 13px;
+}
+.sb-editor .sb-fields input[type='range'] {
+  width: 100%;
+  height: 24px;
+  margin: 0;
+  padding: 0;
+  accent-color: var(--sb-colour);
+}
+.sb-editor .sb-fields select {
+  width: 100%;
+  height: 32px;
+  padding-block: 3px;
+}
+.sb-editor .sb-player {
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+  gap: 14px;
+}
+.sb-editor .sb-player > [data-cmd='loop'] {
+  color: var(--sb-colour);
+  background: var(--sb-faint);
+  border-color: transparent;
+  min-width: 118px;
+}
+.sb-editor [data-cmd='loop'][aria-pressed='true'] {
+  color: var(--bg);
+  background: var(--sb-colour);
+}
+.sb-editor .sb-note {
+  color: var(--sb-colour);
+  font-size: 13px;
+}
+.sb-editor .sb-player .sb-tip {
+  font-size: 13px;
+  color: var(--muted);
+  letter-spacing: 0.012em;
+}
+.sb-editor .sb-oct {
+  margin-left: auto;
+  gap: 9px;
+  color: var(--muted);
+  font-size: 13px;
+}
+.sb-editor .sb-oct button {
+  width: 30px;
+  height: 30px;
+  min-height: 30px;
+  padding: 0;
+}
+.sb-editor .sb-piano {
+  display: flex;
+  position: relative;
+  margin-top: -6px;
+  height: 98px;
+  isolation: isolate;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+}
+.sb-editor .sb-piano button {
+  border: 2px solid var(--panel);
+  border-top-width: 0;
+  border-radius: 4px 4px 8px 8px;
+  min-height: 0;
+  padding: 0 0 11px;
+  align-items: flex-end;
+  flex: 1;
+  font-weight: 600;
+  font-size: 13px;
+  touch-action: none;
+}
+.sb-editor .sb-piano .sb-natural {
+  color: #525668;
+  background: linear-gradient(#d3d6e3, #f9faff 66%);
+  box-shadow: inset 0 -5px #b6b9c6;
+}
+.sb-editor .sb-piano .sb-sharp {
+  position: absolute;
+  z-index: 1;
+  top: -1px;
+  transform: translateX(-50%);
+  width: 7.5%;
+  height: 58%;
+  background: linear-gradient(#13141a, #272935);
+  border: 1px solid #0a0b11;
+  box-shadow:
+    inset 0 -4px #101117,
+    0 3px 4px #13142040;
+}
+.sb-editor .sb-piano [aria-current='true'] {
+  border-bottom: 5px solid var(--sb-colour);
+}
+.sb-editor .sb-piano .sb-natural:hover {
+  background: #e9ebfc;
+}
+.sb-editor .sb-piano .sb-sharp:hover {
+  background: #393c4a;
+}
+.sb-editor .sb-piano button:is(.sb-lit, :active) {
+  background: var(--sb-colour);
+  color: #15181f;
+  box-shadow: inset 0 -2px #12121b55;
+}
+.sb-editor .sb-save {
+  flex-wrap: wrap;
+  align-items: end;
+}
+.sb-editor .sb-save label {
+  flex: 1;
+  min-width: 130px;
+}
+.sb-editor .sb-save > button {
+  padding-inline: 11px;
+}
+.sb-editor .sb-save button[data-cmd='reset'] {
+  width: 38px;
+  padding: 0;
+}
+@container sb (max-width:720px) {
+  .sb-editor .sb-fields {
+    gap: 12px 18px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .sb-editor .sb-save label {
+    min-width: calc(100% - 50px);
+  }
+  .sb-editor .sb-mode button {
+    padding-inline: 10px;
+  }
+  .sb-editor .sb-tip {
+    display: none;
+  }
+}
+@container sb (max-width:560px) {
+  .sb-editor .sb-note {
+    display: none;
+  }
+  .sb-editor .sb-top {
+    display: grid;
+    grid-template-columns: 1fr auto;
+  }
+  .sb-editor .sb-select {
+    width: 100%;
+    max-width: none;
+    grid-column: 1/-1;
+  }
+  .sb-editor .sb-monitors {
+    gap: 8px;
+    grid-template-columns: 1fr;
+  }
+  .sb-editor .sb-screen:last-child {
+    display: none;
+  }
+  .sb-editor .sb-fields {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px 15px;
+  }
+  .sb-editor .sb-fields label {
+    justify-content: space-between;
+  }
+  .sb-editor .sb-tabs button {
+    padding-inline: 7px;
+    flex: 1;
+    font-size: 13px;
+  }
+  .sb-editor .sb-top > button {
+    padding-inline: 7px;
+  }
+  .sb-editor .sb-player {
+    gap: 6px;
+  }
+  .sb-editor .sb-oct {
+    gap: 5px;
+  }
+  .sb-editor .sb-piano {
+    height: 86px;
+  }
+  .sb-editor .sb-piano button {
+    border-width: 1px;
+  }
+  .sb-editor .sb-piano .sb-sharp {
+    width: 9%;
+  }
+  .sb-editor .sb-save {
+    display: grid;
+    grid-template-columns: 1fr 1fr auto;
+  }
+  .sb-editor .sb-save label {
+    grid-column: 1/3;
+  }
+  .sb-editor .sb-save button:not([data-cmd='reset']) {
+    grid-column: 1/4;
+  }
+  .sb-editor :is(.sb-top select, .sb-save input, .sb-fields select) {
+    font-size: 16px;
+  }
+}
+@container sb (max-width:300px) {
+  .sb-editor .sb-mode button {
+    padding-inline: 6px;
+    font-size: 13px;
+  }
+  .sb-editor .sb-oct {
+    gap: 3px;
+  }
+  .sb-editor .sb-top > button {
+    font-size: 13px;
+  }
+  .sb-editor .sb-tabs button {
+    padding-inline: 4px;
+  }
+}
+@media (pointer: coarse) {
+  .sb-editor .sb-fields input[type='range'] {
+    height: 32px;
+  }
+  .sb-editor
+    :is(
+      .sb-top > button,
+      .sb-save > button,
+      .sb-top select,
+      .sb-save input,
+      .sb-oct button,
+      .sb-player > button
+    ) {
+    height: 42px;
+  }
+}

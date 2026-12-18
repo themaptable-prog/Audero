@@ -1,0 +1,342 @@
+.fx-edit {
+  container: fx / inline-size;
+  color: var(--text);
+  font-size: 0.9rem;
+  min-width: 0;
+  --fx-wash: color-mix(in srgb, var(--accent) 11%, var(--panel));
+  --fx-stroke: color-mix(in srgb, var(--accent) 36%, var(--line));
+}
+.fx-edit :is(.fx-head, .fx-actions, .fx-lane-toolbar, .fx-point-bar, .fx-listen, .fx-presets) {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.fx-edit .fx-head {
+  justify-content: space-between;
+  gap: 12px;
+}
+.fx-edit .fx-subject {
+  flex: 1 1 150px;
+  min-width: 0;
+}
+.fx-edit .fx-subject span {
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+.fx-edit .fx-subject strong {
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-top: 3px;
+  font-weight: 600;
+  font-size: 1.05rem;
+}
+.fx-edit .fx-listen {
+  justify-content: flex-end;
+}
+.fx-edit [data-preview] {
+  min-width: 107px;
+}
+.fx-edit button:is(.fx-active, [aria-pressed='true']) {
+  color: var(--accent);
+  background: var(--fx-wash);
+  border-color: var(--fx-stroke);
+}
+.fx-edit .fx-tabs {
+  display: flex;
+  margin: 16px 0;
+  border-bottom: 1px solid var(--line);
+  gap: 8px;
+}
+.fx-edit .fx-tabs button {
+  height: 38px;
+  min-width: 0;
+  margin-bottom: -1px;
+  padding: 0 15px;
+  background: none;
+  color: var(--muted);
+  border: none;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+}
+.fx-edit .fx-tabs button:hover {
+  color: var(--text);
+}
+.fx-edit .fx-tabs button[aria-pressed='true'] {
+  color: var(--accent);
+  border-bottom-color: currentColor;
+}
+.fx-edit .fx-presets {
+  margin-bottom: 16px;
+  gap: 6px;
+}
+.fx-edit .fx-presets button {
+  padding: 0 13px;
+  height: 32px;
+  border-radius: 20px;
+  font-size: 0.85rem;
+}
+.fx-edit .fx-rack,
+.fx-edit .fx-quick {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+.fx-edit .fx-rack section,
+.fx-edit .fx-quick .fx-control {
+  background: color-mix(in srgb, var(--raised) 46%, var(--panel));
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 12px 14px;
+}
+.fx-edit .fx-rack h3 {
+  margin: 0 0 10px;
+  font-size: 0.92rem;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-weight: 600;
+}
+.fx-edit .fx-rack h3 svg {
+  color: var(--accent);
+}
+.fx-edit .fx-rack section:nth-child(2) h3 svg {
+  color: #bbabff;
+}
+.fx-edit .fx-rack section:nth-child(3) h3 svg {
+  color: #ffa777;
+}
+.fx-edit .fx-control {
+  min-width: 0;
+}
+.fx-edit .fx-control + .fx-control {
+  margin-top: 6px;
+}
+.fx-edit .fx-quick .fx-control {
+  margin-top: 0;
+  padding: 17px 16px;
+}
+.fx-edit .fx-control > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  min-height: 26px;
+}
+.fx-edit .fx-control input[type='range'] {
+  display: block;
+  width: 100%;
+  height: 19px;
+  margin: 3px 0 0;
+  accent-color: var(--accent);
+}
+.fx-edit .fx-quick input[type='range'] {
+  margin-top: 12px;
+}
+.fx-edit .fx-control input:disabled {
+  opacity: 0.4;
+}
+.fx-edit .fx-control button[data-auto] {
+  min-height: 0;
+  height: 26px;
+  padding: 2px 8px;
+  font-size: 0.82rem;
+  background: var(--fx-wash);
+  color: var(--accent);
+  border-color: transparent;
+}
+.fx-edit .fx-number {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 4px;
+  min-height: 26px;
+  background: var(--bg);
+  border-radius: 7px;
+  padding: 0 7px;
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-variant-numeric: tabular-nums;
+}
+.fx-edit .fx-number input[type='number'] {
+  box-sizing: border-box;
+  appearance: textfield;
+  display: block;
+  color: var(--text);
+  background: transparent;
+  border-radius: 3px;
+  font: inherit;
+  text-align: right;
+  border: none;
+  min-width: 0;
+  width: 5.35ch;
+  padding: 1px 0;
+  min-height: 0;
+  height: 24px;
+}
+.fx-edit .fx-number input::-webkit-inner-spin-button,
+.fx-edit .fx-number input::-webkit-outer-spin-button {
+  appearance: none;
+  margin: 0;
+}
+.fx-edit .fx-actions {
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  margin-top: 16px;
+}
+.fx-edit .fx-actions [data-apply] {
+  min-width: 98px;
+}
+.fx-edit .fx-lane-toolbar select {
+  min-width: 164px;
+}
+.fx-edit .fx-chart {
+  background: var(--bg);
+  overflow: hidden;
+  position: relative;
+  isolation: isolate;
+  border-radius: 12px;
+  margin: 13px 0;
+  border: 1px solid var(--line);
+}
+.fx-edit .fx-chart svg {
+  display: block;
+  width: 100%;
+  height: 226px;
+  user-select: none;
+  touch-action: none;
+  cursor: crosshair;
+}
+.fx-edit .fx-chart text {
+  fill: var(--muted);
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+}
+.fx-edit .fx-chart line {
+  stroke: var(--line);
+}
+.fx-edit .fx-chart circle {
+  cursor: grab;
+}
+.fx-edit .fx-chart .fx-area {
+  fill: var(--accent);
+  opacity: 0.09;
+}
+.fx-edit .fx-playhead {
+  position: absolute;
+  pointer-events: none;
+  top: 12px;
+  bottom: 26px;
+  width: 1px;
+  background: var(--text);
+  opacity: 0.65;
+}
+.fx-edit .fx-point-bar {
+  gap: 8px 14px;
+}
+.fx-edit .fx-point-bar label {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+.fx-edit .fx-point-bar .fx-number {
+  border: 1px solid var(--line);
+  min-height: 34px;
+}
+.fx-edit .fx-point-bar .fx-number input.fx-time[type='number'] {
+  width: 8.5ch;
+}
+.fx-edit .fx-point-bar [data-action='remove'] {
+  margin-left: auto;
+}
+.fx-edit .fx-point-bar [data-action='remove']:enabled:hover {
+  color: var(--danger);
+}
+.fx-edit .fx-hint {
+  color: var(--muted);
+  font-size: 0.85rem;
+  margin-top: 12px;
+  line-height: 1.45;
+}
+@container fx (max-width: 712px) {
+  .fx-edit .fx-rack {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .fx-edit .fx-rack section:first-child {
+    display: grid;
+    grid-column: 1/-1;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px 20px;
+    align-items: end;
+  }
+  .fx-edit .fx-rack section:first-child h3 {
+    grid-column: 1/-1;
+    margin: 0;
+  }
+  .fx-edit .fx-quick {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@container fx (max-width: 462px) {
+  .fx-edit .fx-rack,
+  .fx-edit .fx-rack section:first-child,
+  .fx-edit .fx-quick {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  .fx-edit .fx-control + .fx-control {
+    margin-top: 10px;
+  }
+  .fx-edit .fx-quick .fx-control {
+    margin: 0;
+    padding: 12px 15px;
+  }
+  .fx-edit .fx-tabs {
+    gap: 0;
+  }
+  .fx-edit .fx-tabs button {
+    flex: auto;
+    font-size: 0.86rem;
+    padding: 0 4px;
+  }
+  .fx-edit .fx-lane-toolbar select {
+    width: 100%;
+  }
+  .fx-edit .fx-lane-toolbar .spacer {
+    display: none;
+  }
+  .fx-edit .fx-actions button {
+    padding: 0 10px;
+  }
+  .fx-edit .fx-actions [data-apply] {
+    min-width: auto;
+  }
+  .fx-edit .fx-chart svg {
+    height: 192px;
+  }
+  .fx-edit .fx-listen {
+    gap: 3px;
+  }
+  .fx-edit .fx-listen button {
+    padding: 0 7px;
+  }
+  .fx-edit .fx-point-bar {
+    gap: 10px;
+  }
+  .fx-edit .fx-point-bar label {
+    flex-wrap: wrap;
+  }
+}
+@media (pointer: coarse) {
+  .fx-edit .fx-control input[type='range'] {
+    height: 32px;
+  }
+  .fx-edit .fx-number input[type='number'] {
+    font-size: 1rem;
+    height: 34px;
+  }
+}

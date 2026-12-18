@@ -1,0 +1,42 @@
+Audero orchestra instruments
+
+All nine original recordings are from Versilian Studios Chamber Orchestra 2, Community Edition.
+The source recordings and these sample edits are available under CC0 1.0 Universal.
+The full CC0 text is included in LICENSE.txt.
+
+Publisher   https://versilian-studios.com/vsco-community/
+Collection  https://github.com/sgossner/VSCO-2-CE
+
+Each file contains one individual note. The clips were converted to mono,
+trimmed, high-pass filtered at 30 Hz, level-matched and faded at the ends.
+Format is 16-bit linear PCM at 32 kHz. The application plays these local
+files at different pitches to make the instruments playable across the keyboard.
+
+Source files
+
+marimba.wav
+https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Percussion/Marimba/Marimba_hit_Outrigger_C4_loud_01.wav
+
+harp.wav
+https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Strings/Harp/KSHarp_D4_mf.wav
+
+glockenspiel.wav
+https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Percussion/Glock/glock_medium_C5.wav
+
+trumpet.wav
+https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Brass/Trumpet/stac/Sum_SHTrumpet_stac_C3_v2_rr1.wav
+
+flute.wav
+https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Woodwinds/Flute/susNV/LDFlute_susNV_E3_v1_1.wav
+
+violin.wav
+https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Strings/Solo%20Violin/Arco%20Vib/LLVln_ArcoVib_C4_f.wav
+
+pizzicato.wav
+https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Strings/Solo%20Violin/Pizz/LLVln_Pizz_C4_f_RR1.wav
+
+cello.wav
+https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Strings/Cello%20Section/spic/spic_A2_v2_RR1.wav
+
+piano.wav
+https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/Keys/Upright%20Piano/Player_dyn1_rr1_020.wav

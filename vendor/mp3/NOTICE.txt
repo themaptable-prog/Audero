@@ -1,0 +1,17 @@
+MP3 encoding powered by LAME (https://lame.sourceforge.io/) and the
+@mediabunny/mp3-encoder 1.66.8 Web Worker by Vanilagy and contributors.
+
+encoder.worker.js is the original, separately replaceable
+dist/bundles/mediabunny-mp3-encoder.worker.js from
+https://registry.npmjs.org/@mediabunny/mp3-encoder/-/mp3-encoder-1.66.8.tgz
+© 2026-present, Vanilagy and contributors, MPL 2.0. See MPL-2.0.txt.
+Source for the worker and C bridge accompanies this build in source/.
+Full repository https://github.com/Vanilagy/mediabunny/tree/v1.66.8/packages/mp3-encoder
+
+LAME 3.100 is unmodified and licensed under the GNU Library General Public
+License version 2 or later. See LGPL-2.0.txt and LAME.txt.
+https://sourceforge.net/projects/lame/files/lame/3.100/lame-3.100.tar.gz
+Build details and corresponding source references are in source/BUILD.md.
+To replace the encoder, rebuild it following that guide and substitute
+encoder.worker.js with the new worker bundle. Its message protocol is in
+source/shared.ts. No changes to Audero are needed.
