@@ -9,6 +9,18 @@
       content="Make music in Audero. Design a sound, draw a pattern, record a voice and arrange a song in your browser."
     />
     <title>Audero · Music studio</title>
+<link rel="manifest" href="./manifest.webmanifest">
+<script>
+if (location.protocol === 'https:' || location.protocol === 'http:') {
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('./sw.js', {scope:'./', updateViaCache:'none'})
+      .then(() => navigator.serviceWorker.ready)
+      .then(() => { document.documentElement.dataset.offlineReady = 'true'; })
+      .catch(error => console.warn('Offline setup failed. Reopen online to retry.', error));
+  }
+}
+</script>
+
     <link rel="icon" href="./assets/logo.svg" />
     <link rel="stylesheet" href="./ui/base.css" />
     <link rel="stylesheet" href="./ui/workspace.css" />
